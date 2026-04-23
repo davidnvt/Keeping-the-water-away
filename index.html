@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Keeping the Water Away | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .section-letter {
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            color: #2c6e5c;
+            background: #eaf8f2;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-right: 8px;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.7rem;
+        }
+        .matching-table th,
+        .matching-table td {
+            border: 1px solid #e2e9f0;
+            padding: 8px 4px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matching-table th:first-child,
+        .matching-table td:first-child {
+            text-align: left;
+            background: #fefaf0;
+            font-weight: 600;
+        }
+        .matching-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+        .radio-cell input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+            margin: 0;
+        }
+        .check-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 12px 0 8px;
+            align-items: center;
+        }
+        .check-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            background: #f2f6fc;
+            padding: 4px 12px;
+            border-radius: 40px;
+            border: 1px solid #dee4ec;
+        }
+        .check-group input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+            margin: 0;
+        }
+        .sentence-input {
+            display: inline-block;
+            width: 140px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .sentence-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+        }
+        .completion-item {
+            margin-bottom: 18px;
+            font-size: 0.73rem;
+            line-height: 1.5;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        hr {
+            margin: 14px 0;
+            border-color: #e2e9f0;
+        }
+        .note-limit {
+            font-size: 0.65rem;
+            color: #5f6c7a;
+            margin: 5px 0 0 0;
+        }
+        @media (max-width: 950px) {
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-section,
+            .quiz-section {
+                width: 100%;
+                height: auto;
+                border-right: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (Keeping the Water Away) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-water"></i> Keeping the Water Away</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A–G)</span>
+            </div>
+        </div>
+
+        <!-- PASSAGE TEXT exactly as original, with bold letters -->
+        <p><strong class="section-letter">A.</strong> Recently, winter floods on the rivers of central Europe have been among the worst for 600 to 700 years, and dams and dykes (protective sea walls) have failed to solve the problem. Traditionally, river engineers have tried to get rid of the water quickly, draining it off the land and down to the sea in rivers reengineered as high-performance drains. But however high they build the artificial riverbanks, the floods keep coming back. And when they come, they seem to be worse than ever.</p>
+
+        <p><strong class="section-letter">B.</strong> Engineers are turning to a different plan: to sap the water's destructive strength by dispersing it into fields, forgotten lakes and flood plains. They are reviving river bends and marshes to curb the flow, and even plugging city drains to encourage floodwater to use other means to go underground. Back in the days when rivers took a winding path to the sea, floodwaters lost force and volume while meandering across flood plains and inland deltas, but today the water tends to have a direct passage to the sea. This means that, when it rains in the uplands, the water comes down all at once.</p>
+
+        <p><strong class="section-letter">C.</strong> Worse, when the flood plains are closed off, the river's flow downstream becomes more violent and uncontrollable; by turning complex river systems into the simple mechanics of a water pipe, engineers have often created danger where they promised safety. The Rhine, Europe's most engineered river, is a good example. For a long time engineers have erased its backwaters and cut it off from its plain. The aim was partly to improve navigation, and partly to speed floodwaters out of Alps and down to the North Sea. Now, when it rains in the Alps, the peak flows from several branches of the Rhine coincide where once they arrived separately, and with four-fifths of the Lower Rhine's flood plain barricaded off, the waters rise. The result is more frequent flooding and greater damage. The same thing has happened in the US on the Mississippi River, which drains the world's second largest river catchment into the Gulf of Mexico. Despite some $7 billion spent over the last century on levees (embankments) the situation is growing worse.</p>
+
+        <p><strong class="section-letter">D.</strong> Specialists in water control now say that a new approach is needed — one which takes the whole landscape into consideration. To help keep London's feet dry, the UK Environment Agency is reflooding 10 square kilometres of the ancient flood plain of the River Thames outside Oxford. Nearer to London, it has spent £100 million creating new wetlands and a relief channel across 16 kilometres of flood plain. Similar ideas are being tested in Austria, in one of Europe's largest river restorations to date. The engineers calculate that the restored flood plain of the Drava River can now store up to 10 million cubic metres of floodwater, and slow down storm surges coming out of the Alps by more than an hour, protecting towns not only in Austria, but as far downstream as Slovenia and Croatia.</p>
+
+        <p><strong class="section-letter">E.</strong> The Dutch, for whom preventing floods is a matter of survival, have gone furthest. This nation, built largely on drained marshes and seabed, has had several severe shocks in the last two decades, when very large numbers of people have had to be evacuated. Since that time, the Dutch have broken one of their most enduring national stereotypes by allowing engineers to punch holes in dykes. They plan to return up to a sixth of the country to its former waterlogged state in order to better protect the rest.</p>
+
+        <p><strong class="section-letter">F.</strong> Water use in cities also needs to change. At the moment, cities seem to create floods; they are concreted and paved so that rains flow quickly into rivers. A new breed of 'soft engineers' wants cities to be porous, Berlin is one place where this is being done. Tough new rules for new developments mean that drains will be prevented from becoming overloaded after heavy rains. Architects of new urban buildings are diverting rainwater from the roofs for use in toilets and the irrigation of roof gardens, while water falling onto the ground is collected in ponds, or passes underground through porous paving. One high-tech urban development can store a sixth of its annual rainfall, and reuse most of the rest.</p>
+
+        <p><strong class="section-letter">G.</strong> Could this be expanded to protect a whole city? The test case could be Los Angeles. With non-porous surfaces covering 70% of the city, drainage is a huge challenge. Billions of dollars have been spent digging huge drains and concreting riverbeds, but many communities still flood regularly. Meanwhile this desert city ships water from hundreds of kilometres away to fill its taps and swimming pool. Los Angeles has recently launched a new scheme to utilise floodwater in the Sun Valley section of the city. The plan is to catch the rain that falls on thousands of driveways, parking lots and rooftops in the valley. Trees will soak up water from parking lots; houses and public buildings will capture roof water to irrigate gardens and parks, and road drains will empty into old gravel pits to recharge the city's underground water reserves. Result: less flooding and more water for the city. It may sound expensive, until we realise how much is spent trying to drain cities and protect areas from flooding, and how little this method achieves.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 1-6: Matching info to paragraphs A-G -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 1–6</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Reading Passage has seven paragraphs, <strong>A–G</strong>. Which paragraph contains the following information?<br>
+                    Write the correct letter, <strong>A–G</strong>, in boxes 1-6.
+                </div>
+                <table class="matching-table" id="matchingTable">
+                    <thead>
+                        <tr><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>1.</strong> how legislation has forced building designers to improve water use</td>
+                            <td class="radio-cell"><input type="radio" name="q1" value="A"></td><td class="radio-cell"><input type="radio" name="q1" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q1" value="C"></td><td class="radio-cell"><input type="radio" name="q1" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q1" value="E"></td><td class="radio-cell"><input type="radio" name="q1" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q1" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-1" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>2.</strong> two reasons why one river was isolated from its flood plain</td>
+                            <td class="radio-cell"><input type="radio" name="q2" value="A"></td><td class="radio-cell"><input type="radio" name="q2" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q2" value="C"></td><td class="radio-cell"><input type="radio" name="q2" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q2" value="E"></td><td class="radio-cell"><input type="radio" name="q2" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q2" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-2" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>3.</strong> how natural water courses in the past assisted flood control</td>
+                            <td class="radio-cell"><input type="radio" name="q3" value="A"></td><td class="radio-cell"><input type="radio" name="q3" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q3" value="C"></td><td class="radio-cell"><input type="radio" name="q3" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q3" value="E"></td><td class="radio-cell"><input type="radio" name="q3" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q3" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-3" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>4.</strong> an example of flood control on one river, affecting three countries</td>
+                            <td class="radio-cell"><input type="radio" name="q4" value="A"></td><td class="radio-cell"><input type="radio" name="q4" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q4" value="C"></td><td class="radio-cell"><input type="radio" name="q4" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q4" value="E"></td><td class="radio-cell"><input type="radio" name="q4" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q4" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-4" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>5.</strong> a country which has partly destroyed one of its most typical features in order to control water</td>
+                            <td class="radio-cell"><input type="radio" name="q5" value="A"></td><td class="radio-cell"><input type="radio" name="q5" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q5" value="C"></td><td class="radio-cell"><input type="radio" name="q5" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q5" value="E"></td><td class="radio-cell"><input type="radio" name="q5" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q5" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-5" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>6.</strong> the writer's comment on the comparative cost effectiveness of traditional flood control and newer methods</td>
+                            <td class="radio-cell"><input type="radio" name="q6" value="A"></td><td class="radio-cell"><input type="radio" name="q6" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q6" value="C"></td><td class="radio-cell"><input type="radio" name="q6" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q6" value="E"></td><td class="radio-cell"><input type="radio" name="q6" value="F"></td>
+                            <td class="radio-cell"><input type="radio" name="q6" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-6" class="explanation-box"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Questions 7-8: Multiple choice (TWO letters) -->
+            <div class="quiz-card">
+                <div class="section-title">✅ Questions 7–8</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    According to the article, which <strong>TWO</strong> of these statements are true of the new approach to flood control?<br>
+                    Choose <strong>TWO</strong> letters <strong>A–E</strong>. Select exactly two options.
+                </div>
+                <div class="check-group" id="multiChoiceGroup">
+                    <label><input type="checkbox" value="A"> A. It aims to slow the movement of water to the sea.</label>
+                    <label><input type="checkbox" value="B"> B. It aims to channel water more directly into rivers.</label>
+                    <label><input type="checkbox" value="C"> C. It will cost more than twice as much as the former measures.</label>
+                    <label><input type="checkbox" value="D"> D. It will involve the loss of some areas of land.</label>
+                    <label><input type="checkbox" value="E"> E. It has been tested only in The Netherlands.</label>
+                </div>
+                <div id="exp-multi" class="explanation-box"></div>
+                <div class="note-limit"><i class="fas fa-info-circle"></i> You must select exactly two options.</div>
+            </div>
+
+            <!-- Questions 9-13: Sentence completion (NO MORE THAN TWO WORDS) -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 9–13</div>
+                <div style="background:#f0f4fa; padding:10px; border-radius:18px; margin-bottom:14px; font-size:0.7rem;">
+                    Complete the sentences below. Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br>
+                    Write your answers in boxes 9-13.
+                </div>
+                <div class="completion-item">
+                    <strong>9.</strong> Some of the most severe floods for many centuries have recently occurred in parts of 
+                    <span class="sentence-input"><input type="text" id="inp-9" placeholder="answer"></span>.
+                </div>
+                <div class="completion-item">
+                    <strong>10.</strong> The Rhine and the <span class="sentence-input"><input type="text" id="inp-10" placeholder="answer"></span> rivers have experienced similar problems with water control.
+                </div>
+                <div class="completion-item">
+                    <strong>11.</strong> An area near Oxford will be flooded to protect the city of <span class="sentence-input"><input type="text" id="inp-11" placeholder="answer"></span>.
+                </div>
+                <div class="completion-item">
+                    <strong>12.</strong> Planners who wish to allow water to pass more freely through city surfaces are called <span class="sentence-input"><input type="text" id="inp-12" placeholder="answer"></span>.
+                </div>
+                <div class="completion-item">
+                    <strong>13.</strong> A proposal for part of the city of <span class="sentence-input"><input type="text" id="inp-13" placeholder="answer"></span> could show whether small-scale water projects could apply on a large scale.
+                </div>
+                <div id="exp-completion" class="explanation-box"></div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---- CORRECT ANSWERS ----
+    const CORRECT = {
+        // matching info
+        q1: "F", q2: "C", q3: "B", q4: "D", q5: "E", q6: "G",
+        // multiple choice: two correct letters
+        multiCorrect: ["A", "D"],
+        // sentence completion
+        q9: "central europe",    // from passage: central Europe (case-insensitive)
+        q10: "mississippi",
+        q11: "london",
+        q12: "soft engineers",
+        q13: "los angeles"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        let radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function getSelectedCheckboxes() {
+        let selected = [];
+        document.querySelectorAll('#multiChoiceGroup input[type="checkbox"]').forEach(cb => {
+            if (cb.checked) selected.push(cb.value);
+        });
+        return selected;
+    }
+
+    function collectAnswers() {
+        return {
+            q1: getRadioValue("q1"), q2: getRadioValue("q2"), q3: getRadioValue("q3"),
+            q4: getRadioValue("q4"), q5: getRadioValue("q5"), q6: getRadioValue("q6"),
+            multi: getSelectedCheckboxes(),
+            q9: document.getElementById("inp-9")?.value.trim().toLowerCase() || "",
+            q10: document.getElementById("inp-10")?.value.trim().toLowerCase() || "",
+            q11: document.getElementById("inp-11")?.value.trim().toLowerCase() || "",
+            q12: document.getElementById("inp-12")?.value.trim().toLowerCase() || "",
+            q13: document.getElementById("inp-13")?.value.trim().toLowerCase() || ""
+        };
+    }
+
+    // Detailed explanations
+    function getMatchingExplanation(qNum, user, correct) {
+        const explanations = {
+            1: "Paragraph F describes 'Tough new rules for new developments' which is legislation, forcing architects to improve water use (diverting rainwater, porous paving). → Correct: F",
+            2: "Paragraph C: The Rhine was cut off from its flood plain for two reasons: 'to improve navigation' and 'to speed floodwaters out of Alps'. → Correct: C",
+            3: "Paragraph B explains that in the past, winding rivers helped floodwaters lose force while meandering across flood plains. → Correct: B",
+            4: "Paragraph D: The restoration of the Drava River protects towns in Austria, Slovenia and Croatia. → Correct: D",
+            5: "Paragraph E: The Dutch broke their national stereotype (dykes) by punching holes in dykes, returning land to water. → Correct: E",
+            6: "Paragraph G: The writer comments that new methods 'may sound expensive' until we realise how much is spent on traditional draining 'and how little this method achieves' (cost-effectiveness comment). → Correct: G"
+        };
+        let status = (user === correct) ? "✅ Correct" : "❌ Incorrect";
+        return `<strong>${status}</strong><br>Your choice: ${user || "(none)"} | Correct: ${correct}<br><br>📖 ${explanations[qNum]}`;
+    }
+
+    function getMultiExplanation(selected, correctSet) {
+        let isCorrect = (selected.length === 2 && selected.includes("A") && selected.includes("D") && selected.length === 2);
+        let status = isCorrect ? "✅ Correct (both A and D selected)" : "❌ Incorrect";
+        let correctMsg = "Correct answers: A (slow movement to sea) and D (loss of some land areas).";
+        let details = "A: Paragraph B & D mention slowing water via dispersal and flood plains. D: Paragraph D (reflooding plains) & E (returning land to waterlogged state). B is opposite, C not mentioned, E false (tested also in UK, Austria, US).";
+        return `<strong>${status}</strong><br>Your selection: ${selected.length ? selected.join(", ") : "none"}<br>${correctMsg}<br><br>📖 ${details}`;
+    }
+
+    function getCompletionExplanation() {
+        let results = [];
+        let correctMap = {9: "central europe", 10: "mississippi", 11: "london", 12: "soft engineers", 13: "los angeles"};
+        let detailsMap = {
+            9: "Paragraph A: 'winter floods on the rivers of central Europe have been among the worst for 600 to 700 years' → 'central Europe'.",
+            10: "Paragraph C: 'The same thing has happened in the US on the Mississippi River' → 'Mississippi'.",
+            11: "Paragraph D: 'To help keep London's feet dry, the UK Environment Agency is reflooding ... outside Oxford' → protects 'London'.",
+            12: "Paragraph F: 'A new breed of 'soft engineers' wants cities to be porous' → 'soft engineers'.",
+            13: "Paragraph G: 'The test case could be Los Angeles' → 'Los Angeles'."
+        };
+        for (let i = 9; i <= 13; i++) {
+            let user = document.getElementById(`inp-${i}`)?.value.trim().toLowerCase() || "";
+            let correct = correctMap[i];
+            let ok = (user === correct);
+            results.push(`<strong>${i}.</strong> Your: "${user || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}<br><span style="font-size:0.65rem;">${detailsMap[i]}</span>`);
+        }
+        return `<strong>📋 Sentence completion results:</strong><br><br>` + results.join('<br><br>');
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // Evaluate matching 1-6
+        for (let i = 1; i <= 6; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const isCorrect = (userAns === correct);
+            if (isCorrect) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getMatchingExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        // Multiple choice 7-8
+        const selectedMulti = user.multi;
+        let multiScore = 0;
+        if (selectedMulti.length === 2 && selectedMulti.includes("A") && selectedMulti.includes("D")) {
+            multiScore = 2;
+            totalScore += 2;
+        }
+        const multiExpDiv = document.getElementById("exp-multi");
+        if (multiExpDiv) {
+            multiExpDiv.innerHTML = getMultiExplanation(selectedMulti, CORRECT.multiCorrect);
+            multiExpDiv.classList.add("show");
+        }
+
+        // Sentence completion 9-13
+        let compScore = 0;
+        let compResults = [];
+        const compKeys = {9: "q9", 10:"q10", 11:"q11", 12:"q12", 13:"q13"};
+        for (let i = 9; i <= 13; i++) {
+            const correct = CORRECT[`q${i}`];
+            const userAns = user[`q${i}`];
+            if (userAns === correct) {
+                compScore++;
+                totalScore++;
+            }
+        }
+        const completionDiv = document.getElementById("exp-completion");
+        if (completionDiv) {
+            completionDiv.innerHTML = getCompletionExplanation();
+            completionDiv.classList.add("show");
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+
+        // disable all interactive elements
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="text"], .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // clear radios
+        for (let i = 1; i <= 6; i++) {
+            let radios = document.querySelectorAll(`input[name="q${i}"]`);
+            radios.forEach(radio => radio.checked = false);
+            let expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) expDiv.classList.remove("show");
+        }
+        // clear checkboxes
+        document.querySelectorAll('#multiChoiceGroup input[type="checkbox"]').forEach(cb => cb.checked = false);
+        let multiExp = document.getElementById("exp-multi");
+        if (multiExp) multiExp.classList.remove("show");
+        // clear text inputs
+        for (let i = 9; i <= 13; i++) {
+            let inp = document.getElementById(`inp-${i}`);
+            if (inp) inp.value = "";
+        }
+        let compExp = document.getElementById("exp-completion");
+        if (compExp) compExp.classList.remove("show");
+        // enable elements
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"], input[type="text"]').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 13";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
